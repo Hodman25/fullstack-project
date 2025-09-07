@@ -1,0 +1,58 @@
+import axios from 'axios';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Dash from './Dash';
+
+function Addproduct(props) {
+    const [product, setProduct] = useState("")
+    const [quantity, setQuantity] = useState()
+    const [price, setPrice] = useState()
+    // const [status, setStatus] = useState("")
+    const [desc, setDesc] = useState("")
+    const [image, setImage] = useState("")
+
+
+
+    const navigate = useNavigate()
+
+    const handlePost = (e)=>{
+        e.preventDefault()
+        const formData = new FormData()
+
+        formData.append("name", product)
+        formData.append("price", price)
+        formData.append("quantity", quantity)
+        formData.append("desc", desc)
+        // formData.append("status", status)
+        formData.append("img", image)
+
+
+        axios.post("http://localhost:7000/create/product", formData).then(()=>{
+            alert("success data")
+            navigate("/product")
+        })
+    }
+
+    return (
+        <div className="k">
+            <Dash />
+        <div className='ml-[22%] flex justify-center items-center h-screen'>
+            <form className='bg-[#47D6B6] w-[500px] h-[450px]  p-10 rounded-lg '>
+                <input value={product} onChange={(s)=> setProduct(s.target.value) } className='w-80 h-10 rounded-lg px-5 text-xl ' type="text" placeholder='product name' /><br /> <br />
+                <input value={quantity} onChange={(s)=> setQuantity(s.target.value) } className='w-80 h-10 rounded-lg px-5 text-xl ' type="number" placeholder='quantity' /><br /> <br />
+                <input value={price} onChange={(s)=> setPrice(s.target.value) } className='w-80 h-10 rounded-lg px-5 text-xl ' type="text" placeholder='price' /><br /> <br />
+                <input value={desc} onChange={(s)=> setDesc(s.target.value) } className='w-80 h-10 rounded-lg px-5 text-xl ' type="text" placeholder='description' /><br /> <br />
+                {/* <select value={status} onChange={(s)=> setStatus(s.target.value) } className='w-80 h-10 rounded-lg px-5 text-xl '> 
+                    <option>Available</option>
+                    <option>out of stock</option>
+                </select> <br /> <br /> */}
+               <input onChange={(s)=> setImage(s.target.files[0])} className='file:w-32 file:h-10 file:rounded-lg' type="file"  /><br /> <br />
+
+                <button onClick={handlePost} className='bg-[#29ADB2] px-8 py-2 text-white text-2xl ml-10 rounded-lg mt-3 '>Send</button>
+            </form>
+        </div>
+        </div>
+    );
+}
+
+export default Addproduct;
